@@ -3,5 +3,31 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
+    "yummy": {
+      "projectType": "library",
+      "root": "projects/yummy",
+      "sourceRoot": "projects/yummy/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/yummy/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/yummy/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/yummy/tsconfig.spec.json"
+          }
+        }
+      }
+    }
   }
 }
